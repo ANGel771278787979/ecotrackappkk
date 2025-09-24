@@ -1,0 +1,1499 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Eco Track - Reciclagem Sustentável</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        /* Reset CSS */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #ffffff 0%, #f0fff0 50%, #e8f5e8 100%);
+            color: #333;
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* Animações CSS Avançadas */
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(50px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes fadeInDown {
+            from { opacity: 0; transform: translateY(-50px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes fadeInLeft {
+            from { opacity: 0; transform: translateX(-50px); }
+            to { opacity: 1; transform: translateX(0); }
+        }
+
+        @keyframes fadeInRight {
+            from { opacity: 0; transform: translateX(50px); }
+            to { opacity: 1; transform: translateX(0); }
+        }
+
+        @keyframes bounce {
+            0%, 20%, 53%, 80%, 100% { transform: translateY(0); }
+            40%, 43% { transform: translateY(-20px); }
+            70% { transform: translateY(-10px); }
+            90% { transform: translateY(-5px); }
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(1); box-shadow: 0 0 0 0 rgba(76, 175, 80, 0.7); }
+            70% { transform: scale(1.05); box-shadow: 0 0 0 10px rgba(76, 175, 80, 0); }
+            100% { transform: scale(1); box-shadow: 0 0 0 0 rgba(76, 175, 80, 0); }
+        }
+
+        @keyframes wiggle {
+            0%, 7% { transform: rotateZ(0); }
+            15% { transform: rotateZ(-15deg); }
+            20% { transform: rotateZ(10deg); }
+            25% { transform: rotateZ(-10deg); }
+            30% { transform: rotateZ(6deg); }
+            35% { transform: rotateZ(-4deg); }
+            40%, 100% { transform: rotateZ(0); }
+        }
+
+        @keyframes slideInLeft {
+            from { opacity: 0; transform: translateX(-100px); }
+            to { opacity: 1; transform: translateX(0); }
+        }
+
+        @keyframes slideInRight {
+            from { opacity: 0; transform: translateX(100px); }
+            to { opacity: 1; transform: translateX(0); }
+        }
+
+        @keyframes floating {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-20px); }
+        }
+
+        @keyframes glow {
+            0%, 100% { box-shadow: 0 0 5px rgba(76, 175, 80, 0.5); }
+            50% { box-shadow: 0 0 20px rgba(76, 175, 80, 0.8), 0 0 30px rgba(76, 175, 80, 0.6); }
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        @keyframes heartbeat {
+            0%, 50%, 100% { transform: scale(1); }
+            25% { transform: scale(1.1); }
+            75% { transform: scale(0.9); }
+        }
+
+        /* Classes de Animação */
+        .animate-fadeInUp { animation: fadeInUp 0.8s ease-out forwards; }
+        .animate-fadeInDown { animation: fadeInDown 0.8s ease-out forwards; }
+        .animate-fadeInLeft { animation: fadeInLeft 0.8s ease-out forwards; }
+        .animate-fadeInRight { animation: fadeInRight 0.8s ease-out forwards; }
+        .animate-bounce { animation: bounce 2s infinite; }
+        .animate-pulse { animation: pulse 2s infinite; }
+        .animate-wiggle { animation: wiggle 1s ease-in-out; }
+        .animate-slideLeft { animation: slideInLeft 0.8s ease-out forwards; }
+        .animate-slideRight { animation: slideInRight 0.8s ease-out forwards; }
+        .animate-floating { animation: floating 3s ease-in-out infinite; }
+        .animate-glow { animation: glow 2s ease-in-out infinite; }
+        .animate-spin { animation: spin 1s linear infinite; }
+        .animate-heartbeat { animation: heartbeat 1.5s ease-in-out infinite; }
+
+        /* Delays para animações escalonadas */
+        .delay-100 { animation-delay: 0.1s; }
+        .delay-200 { animation-delay: 0.2s; }
+        .delay-300 { animation-delay: 0.3s; }
+        .delay-400 { animation-delay: 0.4s; }
+        .delay-500 { animation-delay: 0.5s; }
+
+        /* Utilitários */
+        .hidden { display: none !important; }
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Botões com Animações */
+        .btn {
+            background: linear-gradient(135deg, #4CAF50, #45a049, #2E7D32);
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            border-radius: 50px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 4px 15px rgba(76, 175, 80, 0.3);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .btn:before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.4), transparent);
+            transition: left 0.5s;
+        }
+
+        .btn:hover:before {
+            left: 100%;
+        }
+
+        .btn:hover {
+            transform: translateY(-3px) scale(1.05);
+            box-shadow: 0 8px 25px rgba(76, 175, 80, 0.4);
+        }
+
+        .btn:active {
+            transform: translateY(-1px) scale(1.02);
+        }
+
+        .btn-secondary {
+            background: linear-gradient(135deg, #ffffff, #f8f8f8);
+            color: #4CAF50;
+            border: 3px solid #4CAF50;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .btn-secondary:hover {
+            background: linear-gradient(135deg, #4CAF50, #45a049);
+            color: white;
+        }
+
+        .btn-full {
+            width: 100%;
+            margin: 10px 0;
+        }
+
+        /* Inputs com Animações */
+        .form-group {
+            margin-bottom: 25px;
+            position: relative;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: #2E7D32;
+            font-size: 14px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        input, select, textarea {
+            width: 100%;
+            padding: 15px 20px;
+            border: 3px solid #e0e0e0;
+            border-radius: 25px;
+            font-size: 16px;
+            transition: all 0.3s ease;
+            background: rgba(255, 255, 255, 0.9);
+        }
+
+        input:focus, select:focus, textarea:focus {
+            outline: none;
+            border-color: #4CAF50;
+            box-shadow: 0 0 0 3px rgba(76, 175, 80, 0.1);
+            transform: translateY(-2px);
+        }
+
+        /* Loading Animation */
+        .loading {
+            display: inline-block;
+            width: 20px;
+            height: 20px;
+            border: 3px solid #f3f3f3;
+            border-top: 3px solid #4CAF50;
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+            margin-right: 10px;
+        }
+
+        /* Login Section */
+        #login-section {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(135deg, #ffffff 0%, #f0fff0 50%, #e8f5e8 100%);
+            position: relative;
+            overflow: hidden;
+        }
+
+        #login-section::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(76, 175, 80, 0.05) 0%, transparent 70%);
+            animation: floating 6s ease-in-out infinite;
+        }
+
+        .login-container {
+            max-width: 450px;
+            width: 100%;
+            background: rgba(255, 255, 255, 0.95);
+            padding: 50px;
+            border-radius: 30px;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.1);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(76, 175, 80, 0.2);
+            position: relative;
+            z-index: 10;
+        }
+
+        .welcome-title {
+            font-size: 42px;
+            font-weight: 700;
+            color: #2E7D32;
+            text-align: center;
+            margin-bottom: 10px;
+            background: linear-gradient(135deg, #4CAF50, #2E7D32);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+        }
+
+        .welcome-subtitle {
+            text-align: center;
+            color: #666;
+            font-size: 18px;
+            margin-bottom: 40px;
+            font-weight: 300;
+        }
+
+        .eco-icon {
+            font-size: 60px;
+            text-align: center;
+            margin-bottom: 20px;
+            display: block;
+        }
+
+        .toggle-form {
+            background: none;
+            border: none;
+            color: #4CAF50;
+            text-decoration: underline;
+            cursor: pointer;
+            font-size: 16px;
+            margin-top: 20px;
+            transition: all 0.3s ease;
+        }
+
+        .toggle-form:hover {
+            color: #2E7D32;
+            transform: scale(1.05);
+        }
+
+        /* Header */
+        .header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+            z-index: 1000;
+            transition: all 0.3s ease;
+        }
+
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 0;
+        }
+
+        .logo {
+            font-size: 28px;
+            font-weight: 700;
+            color: #2E7D32;
+            display: flex;
+            align-items: center;
+            text-decoration: none;
+        }
+
+        .logo i {
+            margin-right: 10px;
+            font-size: 32px;
+            color: #4CAF50;
+        }
+
+        .nav-menu {
+            display: flex;
+            list-style: none;
+            gap: 30px;
+        }
+
+        .nav-link {
+            color: #333;
+            text-decoration: none;
+            font-weight: 500;
+            padding: 10px 20px;
+            border-radius: 25px;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        .nav-link:hover, .nav-link.active {
+            color: #4CAF50;
+            background: rgba(76, 175, 80, 0.1);
+            transform: translateY(-2px);
+        }
+
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            width: 0;
+            height: 3px;
+            background: #4CAF50;
+            transition: all 0.3s ease;
+            transform: translateX(-50%);
+        }
+
+        .nav-link:hover::after, .nav-link.active::after {
+            width: 80%;
+        }
+
+        /* Main App */
+        #main-app {
+            padding-top: 80px;
+            min-height: 100vh;
+        }
+
+        /* Hero Section */
+        .hero {
+            text-align: center;
+            padding: 80px 0;
+            background: linear-gradient(135deg, #ffffff 0%, #f0fff0 100%);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><defs><pattern id="grain" width="100" height="100" patternUnits="userSpaceOnUse"><circle cx="25" cy="25" r="1" fill="%234CAF50" opacity="0.1"/><circle cx="75" cy="75" r="1" fill="%234CAF50" opacity="0.1"/><circle cx="50" cy="10" r="0.5" fill="%234CAF50" opacity="0.1"/></pattern></defs><rect width="100" height="100" fill="url(%23grain)"/></svg>');
+            opacity: 0.3;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+        }
+
+        .hero h1 {
+            font-size: 4rem;
+            font-weight: 700;
+            color: #2E7D32;
+            margin-bottom: 20px;
+            background: linear-gradient(135deg, #4CAF50, #2E7D32);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .hero p {
+            font-size: 1.3rem;
+            color: #666;
+            max-width: 800px;
+            margin: 0 auto 40px;
+            font-weight: 300;
+        }
+
+        /* Sections */
+        .app-section {
+            display: none;
+            padding: 60px 0;
+        }
+
+        .app-section.active {
+            display: block;
+        }
+
+        .section-title {
+            font-size: 3rem;
+            font-weight: 700;
+            color: #2E7D32;
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+        .section-subtitle {
+            font-size: 1.2rem;
+            color: #666;
+            text-align: center;
+            margin-bottom: 50px;
+            font-weight: 300;
+        }
+
+        /* Search Section */
+        #search-section {
+            background: #f8fff8;
+        }
+
+        .search-container {
+            max-width: 800px;
+            margin: 0 auto;
+            background: white;
+            padding: 50px;
+            border-radius: 30px;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.1);
+            position: relative;
+        }
+
+        .search-container::before {
+            content: '';
+            position: absolute;
+            top: -5px;
+            left: -5px;
+            right: -5px;
+            bottom: -5px;
+            background: linear-gradient(135deg, #4CAF50, #45a049, #2E7D32);
+            border-radius: 35px;
+            z-index: -1;
+            opacity: 0.1;
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+            margin-bottom: 30px;
+        }
+
+        @media (max-width: 768px) {
+            .form-row {
+                grid-template-columns: 1fr;
+                gap: 20px;
+            }
+        }
+
+        /* Results */
+        .results-container {
+            margin-top: 50px;
+        }
+
+        .result-card {
+            background: white;
+            padding: 30px;
+            margin-bottom: 25px;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s ease;
+            border-left: 5px solid #4CAF50;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .result-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(76, 175, 80, 0.1), transparent);
+            transition: left 0.5s ease;
+        }
+
+        .result-card:hover::before {
+            left: 100%;
+        }
+
+        .result-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
+        }
+
+        .result-card h3 {
+            color: #2E7D32;
+            font-size: 1.5rem;
+            margin-bottom: 15px;
+            font-weight: 600;
+        }
+
+        .result-info {
+            margin: 10px 0;
+            color: #666;
+        }
+
+        .result-info i {
+            color: #4CAF50;
+            margin-right: 10px;
+            width: 20px;
+        }
+
+        .materials-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin: 20px 0;
+        }
+
+        .material-tag {
+            background: linear-gradient(135deg, #4CAF50, #45a049);
+            color: white;
+            padding: 8px 16px;
+            border-radius: 20px;
+            font-size: 14px;
+            font-weight: 500;
+            transition: all 0.3s ease;
+        }
+
+        .material-tag:hover {
+            transform: scale(1.05);
+            box-shadow: 0 5px 15px rgba(76, 175, 80, 0.3);
+        }
+
+        /* Donation Section */
+        #donation-section {
+            background: linear-gradient(135deg, #ffffff 0%, #f0fff0 100%);
+        }
+
+        .donation-container {
+            max-width: 800px;
+            margin: 0 auto;
+            background: white;
+            padding: 50px;
+            border-radius: 30px;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.1);
+        }
+
+        /* Help Section */
+        #help-section {
+            background: #f8fff8;
+        }
+
+        .help-container {
+            max-width: 800px;
+            margin: 0 auto;
+            background: white;
+            padding: 50px;
+            border-radius: 30px;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.1);
+        }
+
+        .contact-info {
+            background: linear-gradient(135deg, #f0fff0, #e8f5e8);
+            padding: 30px;
+            border-radius: 20px;
+            margin-top: 40px;
+            text-align: center;
+        }
+
+        .contact-info h3 {
+            color: #2E7D32;
+            margin-bottom: 20px;
+        }
+
+        .contact-item {
+            margin: 10px 0;
+            color: #666;
+        }
+
+        .contact-item i {
+            color: #4CAF50;
+            margin-right: 10px;
+            width: 20px;
+        }
+
+        /* Messages */
+        .message {
+            padding: 15px 20px;
+            border-radius: 10px;
+            margin: 15px 0;
+            font-weight: 500;
+        }
+
+        .message.success {
+            background: rgba(76, 175, 80, 0.1);
+            color: #2E7D32;
+            border: 1px solid rgba(76, 175, 80, 0.3);
+        }
+
+        .message.error {
+            background: rgba(244, 67, 54, 0.1);
+            color: #c62828;
+            border: 1px solid rgba(244, 67, 54, 0.3);
+        }
+
+        /* No Results */
+        .no-results {
+            text-align: center;
+            padding: 60px 20px;
+            background: white;
+            border-radius: 20px;
+            color: #666;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+        }
+
+        .no-results i {
+            font-size: 4rem;
+            color: #4CAF50;
+            margin-bottom: 20px;
+        }
+
+        /* Footer */
+        .footer {
+            background: linear-gradient(135deg, #2E7D32, #1B5E20);
+            color: white;
+            text-align: center;
+            padding: 40px 0;
+            margin-top: 80px;
+        }
+
+        .footer p {
+            margin: 10px 0;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .hero h1 { font-size: 2.5rem; }
+            .section-title { font-size: 2rem; }
+            .login-container, .search-container, .donation-container, .help-container {
+                margin: 20px;
+                padding: 30px;
+            }
+            .nav-menu {
+                display: none;
+            }
+        }
+
+        /* Floating Elements */
+        .floating-elements {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        .floating-leaf {
+            position: absolute;
+            font-size: 2rem;
+            color: rgba(76, 175, 80, 0.3);
+            animation: floating 4s ease-in-out infinite;
+        }
+
+        .floating-leaf:nth-child(1) { top: 20%; left: 10%; animation-delay: 0s; }
+        .floating-leaf:nth-child(2) { top: 60%; right: 15%; animation-delay: 1s; }
+        .floating-leaf:nth-child(3) { top: 80%; left: 20%; animation-delay: 2s; }
+        .floating-leaf:nth-child(4) { top: 40%; right: 25%; animation-delay: 3s; }
+    </style>
+</head>
+<body>
+    <!-- Elementos Flutuantes -->
+    <div class="floating-elements">
+        <div class="floating-leaf">🌿</div>
+        <div class="floating-leaf">🍃</div>
+        <div class="floating-leaf">🌱</div>
+        <div class="floating-leaf">♻️</div>
+    </div>
+
+    <!-- Seção de Login/Cadastro -->
+    <section id="login-section">
+        <div class="container">
+            <div class="login-container animate-fadeInUp">
+                <div class="eco-icon animate-bounce">🌿</div>
+                <h1 class="welcome-title animate-fadeInDown delay-200">Bem-vindo ao Eco Track</h1>
+                <p class="welcome-subtitle animate-fadeInUp delay-300">Junte-se à revolução da reciclagem sustentável! Encontre pontos de coleta, doe materiais e faça a diferença.</p>
+
+                <form id="auth-form" class="animate-fadeInUp delay-400">
+                    <!-- Campos de Cadastro (ocultos inicialmente) -->
+                    <div id="register-fields" class="hidden">
+                        <div class="form-group animate-slideLeft">
+                            <label><i class="fas fa-user"></i> Nome Completo</label>
+                            <input type="text" id="name" placeholder="Digite seu nome completo" required>
+                        </div>
+                        <div class="form-group animate-slideRight">
+                            <label><i class="fas fa-users"></i> Tipo de Usuário</label>
+                            <select id="user-type" required>
+                                <option value="">Selecione seu tipo</option>
+                                <option value="user">🏠 Usuário Comum</option>
+                                <option value="company">🏢 Empresa</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <!-- Campos Comuns -->
+                    <div class="form-group animate-slideLeft delay-100">
+                        <label><i class="fas fa-envelope"></i> Email</label>
+                        <input type="email" id="email" placeholder="Digite seu email" required>
+                    </div>
+                    <div class="form-group animate-slideRight delay-200">
+                        <label><i class="fas fa-lock"></i> Senha</label>
+                        <input type="password" id="password" placeholder="Digite sua senha" required>
+                    </div>
+
+                    <button type="submit" class="btn btn-full animate-pulse delay-300" id="auth-btn">
+                        <i class="fas fa-sign-in-alt"></i> Entrar
+                    </button>
+
+                    <div id="auth-message"></div>
+                    
+                    <div style="text-align: center;">
+                        <button type="button" class="toggle-form animate-fadeInUp delay-400" onclick="toggleAuthForm()">
+                            Não tem conta? Criar uma agora
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Header (aparece após login) -->
+    <header class="header hidden" id="main-header">
+        <div class="container">
+            <nav class="navbar">
+                <a href="#" class="logo animate-slideLeft">
+                    <i class="fas fa-leaf animate-wiggle"></i>
+                    Eco Track
+                </a>
+                <ul class="nav-menu animate-slideRight">
+                    <li><a href="#" class="nav-link active" onclick="showSection('search')">
+                        <i class="fas fa-search"></i> Buscar Pontos
+                    </a></li>
+                    <li><a href="#" class="nav-link" onclick="showSection('donation')">
+                        <i class="fas fa-hand-holding-heart"></i> Doação Empresa
+                    </a></li>
+                    <li><a href="#" class="nav-link" onclick="showSection('help')">
+                        <i class="fas fa-headset"></i> Central de Ajuda
+                    </a></li>
+                    <li><a href="#" class="nav-link" onclick="logout()">
+                        <i class="fas fa-sign-out-alt"></i> Sair
+                    </a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Aplicação Principal -->
+    <main id="main-app" class="hidden">
+        <!-- Hero Section -->
+        <section class="hero">
+            <div class="container">
+                <div class="hero-content">
+                    <h1 class="animate-fadeInUp">Eco Track</h1>
+                    <p class="animate-fadeInUp delay-200">Transforme o mundo através da reciclagem! Encontre pontos de coleta, conecte-se com cooperativas e seja parte da mudança que o planeta precisa.</p>
+                    <div class="animate-bounce delay-400" style="font-size: 4rem; margin-top: 20px;">♻️</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Seção de Busca -->
+        <section id="search-section" class="app-section active">
+            <div class="container">
+                <h2 class="section-title animate-fadeInDown">🔍 Encontre Pontos de Reciclagem</h2>
+                <p class="section-subtitle animate-fadeInUp delay-200">Descubra onde reciclar seus materiais na sua cidade</p>
+
+                <div class="search-container animate-fadeInUp delay-300">
+                    <form id="search-form" onsubmit="performSearch(event)">
+                        <div class="form-row">
+                            <div class="form-group animate-slideLeft">
+                                <label><i class="fas fa-map-marker-alt"></i> Cidade</label>
+                                <input type="text" id="city" placeholder="Ex: Fortaleza, Baturité, Caucaia..." list="cities" required>
+                                <datalist id="cities">
+                                    <option value="Fortaleza">Fortaleza - CE</option>
+                                    <option value="Baturité">Baturité - CE</option>
+                                    <option value="Caucaia">Caucaia - CE</option>
+                                    <option value="Maracanaú">Maracanaú - CE</option>
+                                    <option value="Sobral">Sobral - CE</option>
+                                    <option value="Juazeiro do Norte">Juazeiro do Norte - CE</option>
+                                </datalist>
+                            </div>
+                            <div class="form-group animate-slideRight">
+                                <label><i class="fas fa-recycle"></i> Material para Reciclar</label>
+                                <select id="material">
+                                    <option value="">🌍 Todos os Materiais</option>
+                                    <option value="papel">📄 Papel e Papelão</option>
+                                    <option value="plastico">🥤 Plástico</option>
+                                    <option value="vidro">🍾 Vidro</option>
+                                    <option value="metal">🥫 Metal e Alumínio</option>
+                                    <option value="organico">🥕 Orgânico (Compostagem)</option>
+                                    <option value="eletronico">📱 Eletrônicos</option>
+                                    <option value="oleo">🛢️ Óleo de Cozinha</option>
+                                    <option value="pilha">🔋 Pilhas e Baterias</option>
+                                </select>
+                            </div>
+                        </div>
+                        <button type="submit" class="btn btn-full animate-pulse">
+                            <span id="search-loading" class="loading hidden"></span>
+                            <i class="fas fa-search"></i> Buscar Pontos de Reciclagem
+                        </button>
+                    </form>
+
+                    <div id="search-results" class="results-container"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Seção de Doação Empresa -->
+        <section id="donation-section" class="app-section">
+            <div class="container">
+                <h2 class="section-title animate-fadeInDown">🏢 Doação para Empresas</h2>
+                <p class="section-subtitle animate-fadeInUp delay-200">Sua empresa pode fazer a diferença! Doe materiais recicláveis para cooperativas.</p>
+
+                <div class="donation-container animate-fadeInUp delay-300">
+                    <form id="donation-form" onsubmit="submitDonation(event)">
+                        <div class="form-row">
+                            <div class="form-group animate-slideLeft">
+                                <label><i class="fas fa-building"></i> Nome da Empresa</label>
+                                <input type="text" id="company-name" placeholder="Digite o nome da sua empresa" required>
+                            </div>
+                            <div class="form-group animate-slideRight">
+                                <label><i class="fas fa-envelope"></i> Email Corporativo</label>
+                                <input type="email" id="company-email" placeholder="contato@suaempresa.com" required>
+                            </div>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group animate-slideLeft delay-100">
+                                <label><i class="fas fa-phone"></i> Telefone</label>
+                                <input type="tel" id="company-phone" placeholder="(85) 99999-9999" required>
+                            </div>
+                            <div class="form-group animate-slideRight delay-100">
+                                <label><i class="fas fa-map-marker-alt"></i> Cidade da Empresa</label>
+                                <input type="text" id="company-city" placeholder="Digite a cidade" required>
+                            </div>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group animate-slideLeft delay-200">
+                                <label><i class="fas fa-recycle"></i> Tipo de Material</label>
+                                <select id="donation-material" required>
+                                    <option value="">Selecione o tipo de material</option>
+                                    <option value="papel">📄 Papel e Papelão</option>
+                                    <option value="plastico">🥤 Plástico</option>
+                                    <option value="vidro">🍾 Vidro</option>
+                                    <option value="metal">🥫 Metal e Alumínio</option>
+                                    <option value="eletronico">📱 Equipamentos Eletrônicos</option>
+                                    <option value="misto">🌍 Materiais Mistos</option>
+                                </select>
+                            </div>
+                            <div class="form-group animate-slideRight delay-200">
+                                <label><i class="fas fa-weight-hanging"></i> Quantidade Estimada</label>
+                                <input type="text" id="donation-quantity" placeholder="Ex: 500kg, 100 caixas..." required>
+                            </div>
+                        </div>
+                        <div class="form-group animate-fadeInUp delay-300">
+                            <label><i class="fas fa-sticky-note"></i> Observações Adicionais</label>
+                            <textarea id="donation-notes" placeholder="Informações sobre os materiais, horários disponíveis para coleta, localização específica, etc." rows="4"></textarea>
+                        </div>
+                        <button type="submit" class="btn btn-full animate-pulse delay-400">
+                            <span id="donation-loading" class="loading hidden"></span>
+                            <i class="fas fa-heart"></i> Enviar Proposta de Doação
+                        </button>
+                        <div id="donation-message"></div>
+                    </form>
+                </div>
+            </div>
+        </section>
+
+        <!-- Seção Central de Ajuda -->
+        <section id="help-section" class="app-section">
+            <div class="container">
+                <h2 class="section-title animate-fadeInDown">💬 Central de Ajuda</h2>
+                <p class="section-subtitle animate-fadeInUp delay-200">Precisa de suporte? Estamos aqui para ajudar!</p>
+
+                <div class="help-container animate-fadeInUp delay-300">
+                    <form id="help-form" onsubmit="submitHelp(event)">
+                        <div class="form-row">
+                            <div class="form-group animate-slideLeft">
+                                <label><i class="fas fa-user"></i> Seu Nome</label>
+                                <input type="text" id="help-name" placeholder="Digite seu nome completo" required>
+                            </div>
+                            <div class="form-group animate-slideRight">
+                                <label><i class="fas fa-envelope"></i> Seu Email</label>
+                                <input type="email" id="help-email" placeholder="Digite seu email para resposta" required>
+                            </div>
+                        </div>
+                        <div class="form-group animate-fadeInUp delay-100">
+                            <label><i class="fas fa-tags"></i> Tipo de Solicitação</label>
+                            <select id="help-type" required>
+                                <option value="">Selecione o tipo de ajuda</option>
+                                <option value="duvida">❓ Dúvida Geral</option>
+                                <option value="tecnico">🔧 Problema Técnico</option>
+                                <option value="sugestao">💡 Sugestão de Melhoria</option>
+                                <option value="reclamacao">⚠️ Reclamação</option>
+                                <option value="elogio">👏 Elogio</option>
+                                <option value="parceria">🤝 Proposta de Parceria</option>
+                            </select>
+                        </div>
+                        <div class="form-group animate-fadeInUp delay-200">
+                            <label><i class="fas fa-comment-alt"></i> Sua Mensagem</label>
+                            <textarea id="help-message" placeholder="Descreva sua solicitação em detalhes. Quanto mais informações você fornecer, melhor poderemos ajudá-lo!" rows="6" required></textarea>
+                        </div>
+                        <button type="submit" class="btn btn-full animate-pulse delay-300">
+                            <span id="help-loading" class="loading hidden"></span>
+                            <i class="fas fa-paper-plane"></i> Enviar Mensagem
+                        </button>
+                        <div id="help-message-response"></div>
+                    </form>
+
+                    <div class="contact-info animate-fadeInUp delay-400">
+                        <h3><i class="fas fa-phone-alt animate-wiggle"></i> Outros Canais de Contato</h3>
+                        <div class="contact-item">
+                            <i class="fas fa-envelope"></i>
+                            <strong>Email:</strong> suporte@ecotrack.com.br
+                        </div>
+                        <div class="contact-item">
+                            <i class="fab fa-whatsapp"></i>
+                            <strong>WhatsApp:</strong> (85) 99999-9999
+                        </div>
+                        <div class="contact-item">
+                            <i class="fas fa-clock"></i>
+                            <strong>Horário de Atendimento:</strong> Segunda a Sexta, 8h às 18h
+                        </div>
+                        <div class="contact-item">
+                            <i class="fas fa-map-marker-alt"></i>
+                            <strong>Endereço:</strong> Fortaleza - CE, Brasil
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <p><strong>&copy; 2024 Eco Track - Reciclagem Sustentável</strong></p>
+            <p>🌱 Juntos por um planeta mais verde e sustentável! 🌍</p>
+            <p>Desenvolvido com 💚 para cuidar do nosso meio ambiente</p>
+        </div>
+    </footer>
+
+    <script>
+        // Estado da aplicação
+        let isLoginMode = true;
+        let currentUser = null;
+        let currentSection = 'search';
+
+        // Dados mockados de pontos de reciclagem
+        const recyclingPoints = [
+            {
+                id: 1,
+                name: "EcoPonto Fortaleza Centro",
+                address: "Rua Major Facundo, 500 - Centro",
+                city: "Fortaleza",
+                materials: ["papel", "plastico", "vidro", "metal"],
+                phone: "(85) 3456-7890",
+                email: "contato@ecopontocentro.com",
+                hours: "Segunda a Sexta: 8h às 17h | Sábado: 8h às 12h",
+                rating: 4.8
+            },
+            {
+                id: 2,
+                name: "Cooperativa Verde Vida",
+                address: "Av. Bezerra de Menezes, 1200 - São Gerardo",
+                city: "Fortaleza",
+                materials: ["papel", "plastico", "eletronico", "pilha"],
+                phone: "(85) 3234-5678",
+                email: "cooperativa@verdevida.org",
+                hours: "Segunda a Sábado: 7h às 16h",
+                rating: 4.9
+            },
+            {
+                id: 3,
+                name: "Recicla Baturité",
+                address: "Rua Coronel Correia, 300 - Centro",
+                city: "Baturité",
+                materials: ["papel", "plastico", "vidro", "metal", "organico"],
+                phone: "(85) 3347-1234",
+                email: "contato@reciclabaturite.com",
+                hours: "Segunda a Sexta: 8h às 16h",
+                rating: 4.7
+            },
+            {
+                id: 4,
+                name: "EcoVidro Caucaia",
+                address: "Rua São João, 150 - Centro",
+                city: "Caucaia",
+                materials: ["vidro", "metal"],
+                phone: "(85) 3342-5678",
+                email: "contato@ecovidro.com",
+                hours: "Segunda a Sexta: 8h às 17h",
+                rating: 4.6
+            },
+            {
+                id: 5,
+                name: "Recicloteca Maracanaú",
+                address: "Av. Carlos Jereissati, 800 - Jereissati I",
+                city: "Maracanaú",
+                materials: ["papel", "plastico", "eletronico", "oleo"],
+                phone: "(85) 3371-9999",
+                email: "info@recicloteca.com",
+                hours: "Segunda a Sábado: 7h às 17h",
+                rating: 4.8
+            },
+            {
+                id: 6,
+                name: "EcoPonto Sobral",
+                address: "Rua Coronel Mont'Alverne, 600 - Centro",
+                city: "Sobral",
+                materials: ["papel", "plastico", "vidro", "metal", "pilha"],
+                phone: "(88) 3611-2222",
+                email: "ecoponto@sobral.ce.gov.br",
+                hours: "Segunda a Sexta: 8h às 17h",
+                rating: 4.5
+            }
+        ];
+
+        // Função para alternar entre login e cadastro
+        function toggleAuthForm() {
+            isLoginMode = !isLoginMode;
+            const registerFields = document.getElementById('register-fields');
+            const authBtn = document.getElementById('auth-btn');
+            const toggleBtn = document.querySelector('.toggle-form');
+
+            // Animação de saída
+            registerFields.style.opacity = '0';
+            setTimeout(() => {
+                if (isLoginMode) {
+                    registerFields.classList.add('hidden');
+                    authBtn.innerHTML = '<i class="fas fa-sign-in-alt"></i> Entrar';
+                    toggleBtn.textContent = 'Não tem conta? Criar uma agora';
+                } else {
+                    registerFields.classList.remove('hidden');
+                    authBtn.innerHTML = '<i class="fas fa-user-plus"></i> Criar Conta';
+                    toggleBtn.textContent = 'Já tem conta? Fazer login';
+                }
+                
+                // Animação de entrada
+                setTimeout(() => {
+                    registerFields.style.opacity = '1';
+                }, 100);
+            }, 200);
+
+            // Limpar mensagens
+            document.getElementById('auth-message').innerHTML = '';
+        }
+
+        // Função de autenticação
+        document.getElementById('auth-form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const email = document.getElementById('email').value;
+            const password = document.getElementById('password').value;
+            const name = document.getElementById('name').value;
+            const userType = document.getElementById('user-type').value;
+            const messageDiv = document.getElementById('auth-message');
+            const authBtn = document.getElementById('auth-btn');
+
+            // Validação simples
+            if (!email || !password) {
+                showMessage(messageDiv, 'Por favor, preencha todos os campos obrigatórios!', 'error');
+                return;
+            }
+
+            if (!isLoginMode && (!name || !userType)) {
+                showMessage(messageDiv, 'Por favor, preencha todos os campos de cadastro!', 'error');
+                return;
+            }
+
+            // Mostrar loading
+            authBtn.innerHTML = '<span class="loading"></span>Processando...';
+            authBtn.disabled = true;
+
+            // Simular processamento
+            setTimeout(() => {
+                if (isLoginMode) {
+                    // Simulação de login
+                    currentUser = { 
+                        email, 
+                        name: name || 'Usuário Teste', 
+                        type: userType || 'user' 
+                    };
+                    showMessage(messageDiv, '✅ Login realizado com sucesso!', 'success');
+                } else {
+                    // Simulação de cadastro
+                    currentUser = { email, name, type: userType };
+                    showMessage(messageDiv, '✅ Conta criada com sucesso!', 'success');
+                }
+
+                setTimeout(() => {
+                    showMainApp();
+                }, 1500);
+            }, 2000);
+        });
+
+        // Função para mostrar mensagens
+        function showMessage(container, message, type) {
+            container.innerHTML = `<div class="message ${type} animate-fadeInUp">${message}</div>`;
+        }
+
+        // Mostrar aplicação principal
+        function showMainApp() {
+            // Animação de saída do login
+            document.getElementById('login-section').style.transform = 'translateY(-100px)';
+            document.getElementById('login-section').style.opacity = '0';
+            
+            setTimeout(() => {
+                document.getElementById('login-section').classList.add('hidden');
+                document.getElementById('main-header').classList.remove('hidden');
+                document.getElementById('main-app').classList.remove('hidden');
+                
+                // Animação de entrada da app principal
+                document.getElementById('main-app').style.transform = 'translateY(50px)';
+                document.getElementById('main-app').style.opacity = '0';
+                
+                setTimeout(() => {
+                    document.getElementById('main-app').style.transform = 'translateY(0)';
+                    document.getElementById('main-app').style.opacity = '1';
+                }, 100);
+            }, 300);
+        }
+
+        // Função de logout
+        function logout() {
+            if (confirm('Tem certeza que deseja sair?')) {
+                // Animação de saída
+                document.getElementById('main-app').style.transform = 'translateY(-50px)';
+                document.getElementById('main-app').style.opacity = '0';
+                
+                setTimeout(() => {
+                    currentUser = null;
+                    document.getElementById('login-section').classList.remove('hidden');
+                    document.getElementById('main-app').classList.add('hidden');
+                    document.getElementById('main-header').classList.add('hidden');
+                    
+                    // Reset dos formulários
+                    document.getElementById('auth-form').reset();
+                    document.getElementById('auth-message').innerHTML = '';
+                    document.getElementById('auth-btn').innerHTML = '<i class="fas fa-sign-in-alt"></i> Entrar';
+                    document.getElementById('auth-btn').disabled = false;
+                    
+                    // Animação de entrada do login
+                    document.getElementById('login-section').style.transform = 'translateY(0)';
+                    document.getElementById('login-section').style.opacity = '1';
+                }, 300);
+            }
+        }
+
+        // Navegação entre seções
+        function showSection(sectionName) {
+            // Remover classe active de todas as seções
+            document.querySelectorAll('.app-section').forEach(section => {
+                section.classList.remove('active');
+            });
+            
+            // Remover classe active de todos os links
+            document.querySelectorAll('.nav-link').forEach(link => {
+                link.classList.remove('active');
+            });
+            
+            // Mostrar seção selecionada
+            document.getElementById(`${sectionName}-section`).classList.add('active');
+            
+            // Adicionar classe active ao link clicado
+            event.target.classList.add('active');
+            
+            currentSection = sectionName;
+        }
+
+        // Função de busca
+        function performSearch(event) {
+            event.preventDefault();
+            
+            const city = document.getElementById('city').value.toLowerCase().trim();
+            const material = document.getElementById('material').value;
+            const resultsContainer = document.getElementById('search-results');
+            const loadingSpan = document.getElementById('search-loading');
+
+            if (!city) {
+                showMessage(resultsContainer, 'Por favor, digite uma cidade para buscar!', 'error');
+                return;
+            }
+
+            // Mostrar loading
+            loadingSpan.classList.remove('hidden');
+            resultsContainer.innerHTML = '';
+
+            // Simular busca
+            setTimeout(() => {
+                loadingSpan.classList.add('hidden');
+                
+                // Filtrar pontos
+                let filteredPoints = recyclingPoints.filter(point => 
+                    point.city.toLowerCase().includes(city)
+                );
+
+                if (material) {
+                    filteredPoints = filteredPoints.filter(point => 
+                        point.materials.includes(material)
+                    );
+                }
+
+                // Exibir resultados
+                displaySearchResults(filteredPoints, resultsContainer);
+            }, 1500);
+        }
+
+        // Exibir resultados da busca
+        function displaySearchResults(points, container) {
+            if (points.length === 0) {
+                container.innerHTML = `
+                    <div class="no-results animate-fadeInUp">
+                        <i class="fas fa-search animate-pulse"></i>
+                        <h3>Nenhum ponto encontrado</h3>
+                        <p>Não encontramos pontos de reciclagem com os critérios informados.</p>
+                        <p>Tente buscar com uma cidade diferente ou remover o filtro de material.</p>
+                    </div>
+                `;
+                return;
+            }
+
+            let html = `<h3 style="color: #2E7D32; margin-bottom: 30px; text-align: center;" class="animate-fadeInUp">
+                <i class="fas fa-map-marker-alt"></i> 
+                Encontramos ${points.length} ponto(s) de reciclagem!
+            </h3>`;
+
+            points.forEach((point, index) => {
+                const materialTags = point.materials.map(mat => 
+                    `<span class="material-tag">${getMaterialIcon(mat)} ${getMaterialName(mat)}</span>`
+                ).join('');
+
+                const stars = '⭐'.repeat(Math.floor(point.rating));
+
+                html += `
+                    <div class="result-card animate-fadeInUp" style="animation-delay: ${index * 0.1}s;">
+                        <h3><i class="fas fa-recycle animate-wiggle"></i> ${point.name}</h3>
+                        <div class="result-info">
+                            <i class="fas fa-map-marker-alt"></i>
+                            <strong>Endereço:</strong> ${point.address}
+                        </div>
+                        <div class="result-info">
+                            <i class="fas fa-phone"></i>
+                            <strong>Telefone:</strong> ${point.phone}
+                        </div>
+                        <div class="result-info">
+                            <i class="fas fa-envelope"></i>
+                            <strong>Email:</strong> ${point.email}
+                        </div>
+                        <div class="result-info">
+                            <i class="fas fa-clock"></i>
+                            <strong>Horário:</strong> ${point.hours}
+                        </div>
+                        <div class="result-info">
+                            <i class="fas fa-star"></i>
+                            <strong>Avaliação:</strong> ${stars} (${point.rating})
+                        </div>
+                        <div class="materials-tags">${materialTags}</div>
+                        <button class="btn btn-secondary" onclick="alert('🗺️ Em breve: Visualizar no mapa!')">
+                            <i class="fas fa-map"></i> Ver no Mapa
+                        </button>
+                        <button class="btn" onclick="alert('📞 Em breve: Ligar diretamente!')">
+                            <i class="fas fa-phone"></i> Entrar em Contato
+                        </button>
+                    </div>
+                `;
+            });
+
+            container.innerHTML = html;
+        }
+
+        // Função para obter ícone do material
+        function getMaterialIcon(material) {
+            const icons = {
+                papel: '📄',
+                plastico: '🥤',
+                vidro: '🍾',
+                metal: '🥫',
+                organico: '🥕',
+                eletronico: '📱',
+                oleo: '🛢️',
+                pilha: '🔋'
+            };
+            return icons[material] || '♻️';
+        }
+
+        // Função para obter nome do material
+        function getMaterialName(material) {
+            const names = {
+                papel: 'Papel',
+                plastico: 'Plástico',
+                vidro: 'Vidro',
+                metal: 'Metal',
+                organico: 'Orgânico',
+                eletronico: 'Eletrônico',
+                oleo: 'Óleo',
+                pilha: 'Pilhas'
+            };
+            return names[material] || material;
+        }
+
+        // Função de doação
+        function submitDonation(event) {
+            event.preventDefault();
+            
+            const form = event.target;
+            const loadingSpan = document.getElementById('donation-loading');
+            const messageDiv = document.getElementById('donation-message');
+            
+            // Validar campos
+            const requiredFields = ['company-name', 'company-email', 'company-phone', 'company-city', 'donation-material', 'donation-quantity'];
+            for (let field of requiredFields) {
+                if (!document.getElementById(field).value.trim()) {
+                    showMessage(messageDiv, 'Por favor, preencha todos os campos obrigatórios!', 'error');
+                    return;
+                }
+            }
+
+            // Mostrar loading
+            loadingSpan.classList.remove('hidden');
+
+            // Simular envio
+            setTimeout(() => {
+                loadingSpan.classList.add('hidden');
+                showMessage(messageDiv, '✅ Proposta de doação enviada com sucesso! Nossa equipe entrará em contato em até 24 horas.', 'success');
+                form.reset();
+                
+                // Scroll para a mensagem
+                messageDiv.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            }, 2500);
+        }
+
+        // Função de ajuda
+        function submitHelp(event) {
+            event.preventDefault();
+            
+            const form = event.target;
+            const loadingSpan = document.getElementById('help-loading');
+            const responseDiv = document.getElementById('help-message-response');
+            
+            // Validar campos
+            const name = document.getElementById('help-name').value.trim();
+            const email = document.getElementById('help-email').value.trim();
+            const type = document.getElementById('help-type').value;
+            const message = document.getElementById('help-message').value.trim();
+
+            if (!name || !email || !type || !message) {
+                showMessage(responseDiv, 'Por favor, preencha todos os campos!', 'error');
+                return;
+            }
+
+            // Mostrar loading
+            loadingSpan.classList.remove('hidden');
+
+            // Simular envio
+            setTimeout(() => {
+                loadingSpan.classList.add('hidden');
+                showMessage(responseDiv, `✅ Mensagem enviada com sucesso, ${name}! Responderemos no email ${email} em até 24 horas.`, 'success');
+                form.reset();
+                
+                // Scroll para a mensagem
+                responseDiv.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            }, 2000);
+        }
+
+        // Inicialização da aplicação
+        document.addEventListener('DOMContentLoaded', function() {
+            console.log('🌿 Eco Track carregado com sucesso!');
+            
+            // Adicionar eventos de hover aos botões
+            document.querySelectorAll('.btn').forEach(btn => {
+                btn.addEventListener('mouseenter', () => {
+                    btn.classList.add('animate-pulse');
+                });
+                
+                btn.addEventListener('mouseleave', () => {
+                    btn.classList.remove('animate-pulse');
+                });
+            });
+
+            // Adicionar animação aos cards ao entrar na viewport
+            const observerOptions = {
+                threshold: 0.1,
+                rootMargin: '0px 0px -50px 0px'
+            };
+
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('animate-fadeInUp');
+                    }
+                });
+            }, observerOptions);
+
+            // Observar elementos que devem ser animados
+            document.querySelectorAll('.result-card, .form-group').forEach(el => {
+                observer.observe(el);
+            });
+        });
+
+        // Easter eggs e interações divertidas
+        let clickCount = 0;
+        document.querySelector('.logo').addEventListener('click', function() {
+            clickCount++;
+            if (clickCount === 5) {
+                this.classList.add('animate-wiggle');
+                setTimeout(() => {
+                    this.classList.remove('animate-wiggle');
+                    clickCount = 0;
+                }, 1000);
+            }
+        });
+
+        // Adicionar partículas flutuantes ocasionalmente
+        setInterval(() => {
+            if (Math.random() < 0.1) { // 10% de chance a cada intervalo
+                createFloatingParticle();
+            }
+        }, 3000);
+
+        function createFloatingParticle() {
+            const particle = document.createElement('div');
+            particle.innerHTML = ['🌿', '🍃', '♻️', '🌱'][Math.floor(Math.random() * 4)];
+            particle.style.position = 'fixed';
+            particle.style.fontSize = '2rem';
+            particle.style.color = 'rgba(76, 175, 80, 0.6)';
+            particle.style.pointerEvents = 'none';
+            particle.style.zIndex = '1';
+            particle.style.left = Math.random() * window.innerWidth + 'px';
+            particle.style.top = window.innerHeight + 'px';
+            particle.style.transition = 'transform 4s ease-out, opacity 4s ease-out';
+            
+            document.body.appendChild(particle);
+            
+            setTimeout(() => {
+                particle.style.transform = `translateY(-${window.innerHeight + 200}px) rotate(360deg)`;
+                particle.style.opacity = '0';
+            }, 100);
+            
+            setTimeout(() => {
+                document.body.removeChild(particle);
+            }, 4000);
+        }
+    </script>
+</body>
+</html>
